@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generative AI Assistance Table</title>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Brand Colors */
+            --brand-pink: #e72582;
+            --brand-grey: #abb5bf;
+            --brand-navy: #1f2a52;
+            --brand-cyan: #00bec7;
+            --brand-light-cyan: #d2f0f0;
+            --text-main: #334155;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #f4f7f9;
+            color: var(--text-main);
+            margin: 0;
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Tabs Container */
+        .tabs-wrapper {
+            width: 100%;
+            max-width: 1200px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px -4px rgba(31, 42, 82, 0.1);
+            border: 1px solid var(--brand-grey);
+            overflow: hidden;
+        }
+
+        /* Tab Buttons */
+        .tab-buttons {
+            display: flex;
+            background-color: #ffffff;
+            border-bottom: 2px solid var(--brand-grey);
+            flex-wrap: wrap;
+        }
+
+        .tab-button {
+            background: inherit;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            padding: 18px 24px;
+            transition: 0.3s;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--brand-navy);
+            border-bottom: 4px solid transparent;
+            flex-grow: 1;
+        }
+
+        .tab-button:hover {
+            background-color: var(--brand-light-cyan);
+        }
+
+        .tab-button.active {
+            border-bottom-color: var(--brand-pink);
+            color: var(--brand-pink);
+            background-color: #ffffff;
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+            padding: 24px;
+            animation: fadeEffect 0.4s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeEffect {
+            from {opacity: 0; transform: translateY(5px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--brand-grey);
+            line-height: 1.5;
+            font-size: 0.95rem;
+            vertical-align: top;
+        }
+
+        thead th {
+            background-color: var(--brand-navy);
+            color: #ffffff;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        tbody tr {
+            transition: background-color 0.2s ease;
+        }
+
+        tbody tr:hover {
+            background-color: #f8fafc;
+        }
+
+        /* First column styling (Task names) */
+        td:nth-child(1) {
+            font-weight: 600;
+            background-color: var(--brand-light-cyan);
+            color: var(--brand-navy);
+            width: 25%;
+        }
+
+        td:nth-child(2), td:nth-child(3) {
+            width: 37.5%;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+            .tab-button {
+                padding: 14px 12px;
+                font-size: 0.9rem;
+                flex-basis: 50%;
+            }
+            .tab-content {
+                padding: 16px 8px;
+            }
+            th, td {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="tabs-wrapper">
+        <div class="tab-buttons">
+            <button class="tab-button active" onclick="openTab(event, 'design')">Course Design & Planning</button>
+            <button class="tab-button" onclick="openTab(event, 'content')">Content Creation</button>
+            <button class="tab-button" onclick="openTab(event, 'review')">Review & Refinement</button>
+            <button class="tab-button" onclick="openTab(event, 'admin')">Administrative Tasks</button>
+        </div>
+
+        <div id="design" class="tab-content active">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Task</th>
+                        <th>Generative AI Role</th>
+                        <th>Human Role</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Brainstorm Course Outline</td>
+                        <td>Generates initial outline options based on topic keywords and target audience.</td>
+                        <td>Reviews, refines, and selects the most appropriate outline, adds specific topics and adjusts the flow based on pedagogical expertise.</td>
+                    </tr>
+                    <tr>
+                        <td>Refine Course Outline</td>
+                        <td>Suggests improvements to the outline, like adding subtopics or re-arranging sections.</td>
+                        <td>Evaluates suggestions, ensures logical flow, and maintains overall course structure and cohesiveness.</td>
+                    </tr>
+                    <tr>
+                        <td>Brainstorm Learning Objectives</td>
+                        <td>Generates a list of potential learning objectives based on the course content.</td>
+                        <td>Reviews, rewrites, and ensures objectives are SMART (Specific, Measurable, Achievable, Relevant, Time-bound) and align with curriculum goals.</td>
+                    </tr>
+                    <tr>
+                        <td>Align Objectives with Standards/Guides</td>
+                        <td>Cross-references generated objectives with provided standards documents.</td>
+                        <td>Verifies alignment, makes adjustments if needed, and ensures full compliance with required standards.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="content" class="tab-content">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Task</th>
+                        <th>Generative AI Role</th>
+                        <th>Human Role</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Draft Learning Content</td>
+                        <td>Generates text, summaries, or explanations on specific topics.</td>
+                        <td>Edits for accuracy, clarity, style, and tone; adds examples, anecdotes, and personal insights; ensures accessibility.</td>
+                    </tr>
+                    <tr>
+                        <td>Improve Existing Content</td>
+                        <td>Suggests improvements to grammar, sentence structure, and vocabulary.</td>
+                        <td>Reviews suggestions, ensures the changes maintain the original meaning and voice, and checks for factual accuracy.</td>
+                    </tr>
+                    <tr>
+                        <td>Create Assessment Questions</td>
+                        <td>Generates multiple-choice, short answer, or other question types.</td>
+                        <td>Reviews questions for clarity, difficulty level, and alignment with learning objectives; adds distractors for multiple-choice questions.</td>
+                    </tr>
+                    <tr>
+                        <td>Translate Content</td>
+                        <td>Translates text into different languages.</td>
+                        <td>Reviews translations for accuracy, cultural appropriateness, and nuanced meaning.</td>
+                    </tr>
+                    <tr>
+                        <td>Generate Different Content Formats</td>
+                        <td>Transforms text into different formats (e.g., slides, scripts, infographics).</td>
+                        <td>Reviews and adapts the generated content to ensure it is suitable for the chosen format and audience.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="review" class="tab-content">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Task</th>
+                        <th>Generative AI Role</th>
+                        <th>Human Role</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Check for Bias</td>
+                        <td>Analyzes text for potential biases related to gender, race, religion, etc.</td>
+                        <td>Critically evaluates flagged content, rewrites biased passages, and ensures inclusivity in language and examples.</td>
+                    </tr>
+                    <tr>
+                        <td>Check for Plagiarism</td>
+                        <td>Compares generated text against a database of existing content.</td>
+                        <td>Reviews flagged passages, investigates potential plagiarism, and rewrites or cites sources appropriately.</td>
+                    </tr>
+                    <tr>
+                        <td>Align Content with Learning Goals</td>
+                        <td>Checks if the content effectively addresses the defined learning objectives.</td>
+                        <td>Verifies alignment, makes adjustments if needed, and ensures the content serves its intended purpose.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="admin" class="tab-content">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Task</th>
+                        <th>Generative AI Role</th>
+                        <th>Human Role</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Generate Reports</td>
+                        <td>Creates summary reports on student progress or other data.</td>
+                        <td>Reviews reports for accuracy, interprets data, and uses insights to inform instructional decisions.</td>
+                    </tr>
+                    <tr>
+                        <td>Create Personalised Learning Plans</td>
+                        <td>Suggests learning pathways based on student data and learning goals.</td>
+                        <td>Reviews and adapts learning plans to meet individual student needs and preferences, and provides personalised support and guidance.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        function openTab(evt, tabName) {
+            // Hide all tab content elements
+            const tabcontent = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].classList.remove("active");
+            }
+
+            // Remove active class from all tab buttons
+            const tablinks = document.getElementsByClassName("tab-button");
+            for (let i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active");
+            }
+
+            // Show the current tab, and add an "active" class to the button that opened the tab
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+    </script>
+</body>
+</html>
